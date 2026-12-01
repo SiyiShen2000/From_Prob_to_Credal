@@ -16,7 +16,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parent
 METHODS = ("pmm", "lv", "qcor", "tv")
 ALL_METHODS = ("alpha_cut", "inverse_pignistic", "dubois_prade", "pmm", "lv", "qcor", "tv", "comparative", "noisy_soft")
-LABELS = dict(zip(ALL_METHODS, ("Alpha-cut", "Inverse pignistic", "Dubois-Prade", "PMM", "LV", "QCOR", "TV", "Comparative", "Noisy soft")))
+LABELS = dict(zip(ALL_METHODS, ("Alpha-cut", "Inverse pignistic", "Dubois-Prade", "PM", "LV", "QCOR", "TV", "Comparative", "Noisy soft")))
 COLORS = dict(zip(METHODS, ("#0072B2", "#D55E00", "#009E73", "#CC79A7")))
 QUALITIES = ("high", "medium", "low")
 LOSSES = ("ce", "kl")
@@ -121,7 +121,7 @@ def matched_figure(matched, refs, noise, output, number, kl_limits):
         axes[1, column].set_xlabel("Target mean normalized area, $\\tau$", fontsize=7)
     axes[0, 0].set_ylabel("Test accuracy (%)", fontsize=8)
     axes[1, 0].set_ylabel("Posterior KL (log scale)", fontsize=8)
-    handles = [Line2D([], [], color=COLORS[m], label=m.upper(), linewidth=1.5) for m in METHODS]
+    handles = [Line2D([], [], color=COLORS[m], label=LABELS[m], linewidth=1.5) for m in METHODS]
     handles += [Line2D([], [], color="#333333", linestyle=STYLES[l], marker="s" if l == "ce" else "o",
                        markerfacecolor="white" if l == "ce" else "#333333", markersize=3, label=l.upper()) for l in LOSSES]
     handles += [Line2D([], [], color="#555555", linestyle="-.", label="Noisy soft"),

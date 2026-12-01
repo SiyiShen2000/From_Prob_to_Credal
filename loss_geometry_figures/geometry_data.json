@@ -1,0 +1,95 @@
+{
+  "illustrative_only": true,
+  "vertices": [
+    [
+      0.6,
+      0.15,
+      0.25
+    ],
+    [
+      0.4,
+      0.45,
+      0.15
+    ],
+    [
+      0.1,
+      0.6,
+      0.3
+    ],
+    [
+      0.15,
+      0.3,
+      0.55
+    ],
+    [
+      0.45,
+      0.1,
+      0.45
+    ]
+  ],
+  "component_order": [
+    "y_1 (top)",
+    "y_2 (bottom left)",
+    "y_3 (bottom right)"
+  ],
+  "prediction_notation": "s_theta(x_i)",
+  "credal_set_notation": "M_i",
+  "kl_direction": "KL(q || model_prediction)",
+  "ce_note": "A vertex minimizer exists; tied optima can include an entire face.",
+  "cases": {
+    "inside": {
+      "prediction": [
+        0.3,
+        0.4,
+        0.3
+      ],
+      "q_star_ce": [
+        0.1,
+        0.6,
+        0.3
+      ],
+      "q_star_kl": [
+        0.3,
+        0.4,
+        0.3
+      ],
+      "minimum_ce": 1.0313635608548675,
+      "minimum_kl": 0.0,
+      "scipy_kl_target": [
+        0.2999999741030749,
+        0.40000001854401673,
+        0.3000000073529084
+      ],
+      "scipy_kl_max_abs_difference": 2.589692510435171e-08
+    },
+    "outside": {
+      "prediction": [
+        0.25,
+        0.65,
+        0.1
+      ],
+      "q_star_ce": [
+        0.1,
+        0.6,
+        0.3
+      ],
+      "q_star_kl": [
+        0.3065361907589249,
+        0.4967319046205375,
+        0.19673190462053752
+      ],
+      "minimum_ce": 1.0878747136656752,
+      "minimum_kl": 0.06203586271827499,
+      "scipy_kl_target": [
+        0.30653622000130243,
+        0.49673188999934903,
+        0.19673188999934854
+      ],
+      "scipy_kl_max_abs_difference": 2.924237751944503e-08
+    }
+  },
+  "outside_kl_contour_levels": [
+    0.024814345087309998,
+    0.06203586271827499
+  ]
+}

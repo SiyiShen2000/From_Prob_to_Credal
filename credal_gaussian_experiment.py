@@ -319,11 +319,17 @@ def _possibility_constraints_from_sorted_values(
         pi = (1, 2 p_(2)+p_(3), 3 p_(3))
 
     Dubois-Prade:
-        pi = (1, p_(2)+p_(3), p_(3))
+        Without ties: pi = (1, p_(2)+p_(3), p_(3)).
+        Exact ties share the tail sum starting at the FIRST member of their
+        probability group, i.e. pi_i = sum_{j: p_j <= p_i} p_j (maximum is 1).
+        Thus (0.4, 0.4, 0.2) maps to (1, 1, 0.2), and (0.6, 0.2, 0.2)
+        maps to (1, 0.4, 0.4). Near-equal values are not grouped.
 
     The induced possibility credal set is represented by the nested constraints
         q_{sigma(3)} <= pi_3,
         q_{sigma(2)} + q_{sigma(3)} <= pi_2.
+    Equal possibility levels make some constraints redundant; keeping them
+    does not break the symmetry of the resulting credal set.
     """
     order = np.argsort(-p, kind="stable") # Descending order
     ps = p[order]
@@ -336,8 +342,12 @@ def _possibility_constraints_from_sorted_values(
         pi2 = 2.0 * p2 + p3
         pi3 = 3.0 * p3
     elif family == "dubois_prade":
-        pi2 = p2 + p3
-        pi3 = p3
+        # Strict equality only: do not apply the comparative method's tie_tol.
+        # For a tied top pair, the group's tail includes all classes (pi=1).
+        # For a tied bottom pair, both classes inherit the same group tail.
+        # The no-tie path preserves the previous arithmetic exactly.
+        pi2 = 1.0 if ps[0] == p2 else p2 + p3
+        pi3 = pi2 if p2 == p3 else p3
     else:
         raise ValueError(f"Unknown possibility family: {family}")
 

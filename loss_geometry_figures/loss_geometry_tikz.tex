@@ -1,0 +1,125 @@
+% Load after \usepackage{tikz,amsmath} and
+% \usetikzlibrary{shapes.geometric} in the document preamble.
+% Combined figure: \CredalLossGeometryCombined (one shared legend).
+% Separate figures remain available: \CredalLossGeometry{0} / {1}.
+% All probability vectors use component order (y_1, y_2, y_3).
+% Mapping to the equilateral triangle: (x,y)=(q_3+q_1/2,sqrt(3)*q_1/2).
+% Numeric targets are checked by plot_loss_geometry.py, not hand-placed guesses.
+% Keep kl_level_sets.tex alongside this file (generated numerical contour data).
+\input{kl_level_sets.tex}
+\definecolor{credalCE}{HTML}{D55E00}
+\definecolor{credalKL}{HTML}{0072B2}
+\definecolor{credalEdge}{HTML}{586573}
+\definecolor{credalFill}{HTML}{E0E5EA}
+\definecolor{credalModel}{HTML}{202830}
+
+\tikzset{credal geometry/.style={
+    x=6cm,y=6cm,font=\small,
+    ce target/.style={diamond,fill=credalCE,draw=white,line width=.5pt,
+        inner sep=0pt,minimum size=7pt},
+    kl target/.style={star,star points=5,star point ratio=2.25,
+        fill=credalKL,draw=white,line width=.4pt,
+        inner sep=0pt,minimum size=10pt},
+    model target/.style={circle,draw=credalModel,line width=.5pt,
+        inner sep=0pt,minimum size=8pt}
+}}
+
+% Panel contents only: preserves the user's marker sizes and label positions.
+% The legend is drawn separately, so the combined figure contains it only once.
+\newcommand{\CredalLossPanel}[1]{%
+\begin{scope}
+    \coordinate (Yone) at (.5,.866025404);
+    \coordinate (Ytwo) at (0,0);
+    \coordinate (Ythree) at (1,0);
+    \draw[draw=credalEdge,line width=.9pt]
+        (Yone)--(Ytwo)--(Ythree)--cycle;
+    \node[above=4pt] at (Yone) {$y_1$};
+    \node[below=4pt] at (Ytwo) {$y_2$};
+    \node[below=4pt] at (Ythree) {$y_3$};
+
+    % Same credal polygon in both panels.
+    \coordinate (Vone) at (.55,.519615242);
+    \coordinate (Vtwo) at (.35,.346410162);
+    \coordinate (Vthree) at (.35,.086602540);
+    \coordinate (Vfour) at (.625,.129903811);
+    \coordinate (Vfive) at (.675,.389711432);
+    \filldraw[fill=credalFill,draw=credalEdge,line width=1pt]
+        (Vone)--(Vtwo)--(Vthree)--(Vfour)--(Vfive)--cycle;
+    \ifnum#1=1\relax
+        % Nested KL level sets: the outer curve first touches the credal set.
+        % No smoothing: avoid spline overshoot into the polygon.
+        \draw[credalKL,opacity=.5,dashed,line width=.8pt]
+            plot coordinates {\CredalKLInnerCoordinates} -- cycle;
+        \draw[credalKL,opacity=.9,line width=.8pt]
+            plot coordinates {\CredalKLContactCoordinates} -- cycle;
+    \fi
+    \foreach \v in {Vone,Vtwo,Vthree,Vfour,Vfive}
+        \fill[credalEdge] (\v) circle[radius=1.25pt];
+    \node[text=credalEdge,font=\large] at (.55,.435) {$M_i$};
+
+    % CE chooses the same unique vertex in these two examples.
+    % q_CE = (0.10, 0.60, 0.30).
+    \node[ce target] at (Vthree) {};
+    \node[text=credalCE] at (.43,.045)
+        {$q^\star_{\mathrm{CE}}$};
+
+    \ifnum#1=0\relax
+        % s_theta = q_KL = (0.30, 0.40, 0.30).
+        \coordinate (Prediction) at (.45,.259807621);
+        \node[kl target] at (Prediction) {};
+        \node[model target] at (Prediction) {};
+        \node[text=credalKL,font=\footnotesize] at (.65,.25)
+            {$s_\theta(x_i)=q^\star_{\mathrm{KL}}$};
+    \else
+        % s_theta = (0.25, 0.65, 0.10).
+        % q_KL = (0.3065361908, 0.4967319046, 0.1967319046).
+        \coordinate (Prediction) at (.225,.216506351);
+        \coordinate (KLtarget) at (.35,.265468128);
+        \node[model target] at (Prediction) {};
+        \node[font=\footnotesize,text=credalModel] (ModelLabel) at (.055,.32)
+            {$s_\theta(x_i)$};
+        \draw[credalEdge,line width=.4pt,shorten <=2pt,shorten >=8pt]
+            (ModelLabel.south east)--(Prediction);
+        \node[kl target] at (KLtarget) {};
+        \node[text=credalKL,align=center,font=\footnotesize] at (.6,.3)
+            {First contact: $q^\star_{\mathrm{KL}}$};
+    \fi
+\end{scope}%
+}
+
+\newcommand{\CredalLossLegend}{%
+    \node[model target] at (.18,-.13) {};
+    \node[anchor=west] at (.23,-.13)
+        {$s_\theta(x_i)$: Model prediction};
+    \node[kl target] at (.18,-.215) {};
+    \node[anchor=west] at (.23,-.215)
+        {$q^\star_{\mathrm{KL}}$: KL-optimal target};
+    \node[ce target] at (.18,-.30) {};
+    \node[anchor=west] at (.23,-.30)
+        {$q^\star_{\mathrm{CE}}$: CE-optimal target};
+}
+
+% Backward-compatible single-panel figures, each with its own legend.
+\newcommand{\CredalLossGeometry}[1]{%
+\begin{tikzpicture}[credal geometry]
+    \path[use as bounding box] (-.08,-.35) rectangle (1.08,.95);
+    \CredalLossPanel{#1}
+    \CredalLossLegend
+\end{tikzpicture}%
+}
+
+% One figure: inside on the left, outside on the right, one shared legend.
+\newcommand{\CredalLossGeometryCombined}{%
+\begin{tikzpicture}[credal geometry]
+    \path[use as bounding box] (-.08,-.35) rectangle (2.246667,.95);
+    \CredalLossPanel{0}
+    % Change this shift to adjust horizontal separation between the panels.
+    \begin{scope}[xshift=7cm]
+        \CredalLossPanel{1}
+    \end{scope}
+    % Shared legend centered below the pair of panels.
+    \begin{scope}[xshift=2.9cm]
+        \CredalLossLegend
+    \end{scope}
+\end{tikzpicture}%
+}
