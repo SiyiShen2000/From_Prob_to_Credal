@@ -1,4 +1,3 @@
-"""Training-area matching, independent of validation/test performance."""
 from dataclasses import dataclass
 from pathlib import Path
 

@@ -1,4 +1,3 @@
-"""Publication figures from existing summaries; never train models or edit source results."""
 import argparse
 import hashlib
 import json

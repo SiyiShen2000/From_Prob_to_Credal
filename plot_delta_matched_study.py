@@ -1,4 +1,3 @@
-"""Accuracy and posterior KL versus target training credal-set area."""
 import argparse
 from pathlib import Path
 import matplotlib

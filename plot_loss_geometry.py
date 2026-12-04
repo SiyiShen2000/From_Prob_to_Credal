@@ -1,9 +1,3 @@
-"""Illustrate CE/KL target selection on a synthetic three-class credal polygon.
-
-Uses the experiment's KL solver and independently checks it against SciPy.
-These are geometric examples, not fitted models or experimental observations.
-Run: py plot_loss_geometry.py --output-dir loss_geometry_figures
-"""
 import argparse
 import json
 from pathlib import Path
@@ -20,6 +14,14 @@ from scipy.special import xlogy
 import torch
 
 from credal_gaussian_experiment import minimum_kl_target_in_credal_set
+
+"""
+Illustrate CE/KL target selection on a synthetic three-class credal polygon.
+
+Uses the experiment's KL solver and independently checks it against SciPy.
+These are geometric examples, not fitted models or experimental observations.
+Run: py plot_loss_geometry.py --output-dir loss_geometry_figures
+"""
 
 
 ROOT = Path(__file__).resolve().parent

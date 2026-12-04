@@ -1,5 +1,3 @@
-"""Validation-only delta selection, followed by held-out test evaluation."""
-
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Dict, Sequence

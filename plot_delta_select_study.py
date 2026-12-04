@@ -1,4 +1,3 @@
-"""Noise-style accuracy/KL plots annotated with validation-selected deltas."""
 import argparse
 from pathlib import Path
 

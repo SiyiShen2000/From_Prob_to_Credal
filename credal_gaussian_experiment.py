@@ -37,7 +37,7 @@ TRANSFORMATIONS = [
 # Fixed separation of the three Gaussian class means in the noise study.
 NOISE_PAIRWISE_DISTANCE = 2.5
 
-# Direct noise strengths: shared mixing proportions, not KL-matched quality.
+# Direct noise strengths: shared mixing proportions.
 DEFAULT_RHO_VALUES = (0.1, 0.3, 0.5)
 QUALITY_LEVELS = ("high", "medium", "low")
 
@@ -52,11 +52,9 @@ def quality_rho_levels(rho_values: Sequence[float]) -> Dict[str, float]:
     return dict(zip(QUALITY_LEVELS, values))
 
 
-NOISE_TYPES = ("uniform", "corruption")  # corruption always means class corruption
+NOISE_TYPES = ("uniform", "corruption")  
 
 # Shared delta for PMM, LV, QCOR and TV.
-# This is intentionally exposed because equal delta does NOT imply equal
-# credal-set imprecision across transformation families.
 DEFAULT_CREDAL_DELTA = 0.5
 
 
@@ -78,7 +76,7 @@ def set_all_seeds(seed: int) -> None:
 # ============================================================
 
 
-# NOTE: This implementation is specific to INPUT_DIM = 2. If INPUT_DIM is
+# This implementation is specific to INPUT_DIM = 2. If INPUT_DIM is
 # changed, this function must also be updated to return means whose second
 # dimension matches INPUT_DIM.
 def equilateral_means(pairwise_distance: float) -> np.ndarray:
@@ -342,10 +340,6 @@ def _possibility_constraints_from_sorted_values(
         pi2 = 2.0 * p2 + p3
         pi3 = 3.0 * p3
     elif family == "dubois_prade":
-        # Strict equality only: do not apply the comparative method's tie_tol.
-        # For a tied top pair, the group's tail includes all classes (pi=1).
-        # For a tied bottom pair, both classes inherit the same group tail.
-        # The no-tie path preserves the previous arithmetic exactly.
         pi2 = 1.0 if ps[0] == p2 else p2 + p3
         pi3 = pi2 if p2 == p3 else p3
     else:
@@ -410,7 +404,6 @@ def credal_constraints_3class(
             b.append(-lower[i])
 
     elif method == "qcor":
-        # Exact coordinate bounds for 3 classes.
         lower = (1.0 - delta) * p / (1.0 - delta * p)
         upper = p / (1.0 - delta * (1.0 - p))
         for i in range(N_CLASSES):
@@ -425,7 +418,6 @@ def credal_constraints_3class(
             b.append(-lower[i])
 
     elif method == "tv":
-        # Exact coordinate bounds for the 3-class TV neighbourhood.
         lower = np.maximum(0.0, p - delta)
         upper = np.minimum(1.0, p + delta)
         for i in range(N_CLASSES):
@@ -699,9 +691,6 @@ def minimum_kl_target_in_credal_set(
         constraints_satisfied = (lhs <= b_ub + feasibility_tol) | ~constraint_mask
         feasible = constraints_satisfied.all(dim=1)
 
-    # KL(q || prediction) is zero at q=prediction. Feasible predictions are
-    # therefore already exact minimizers and must not enter the costly segment
-    # search. Keep their answers in place and compact only infeasible rows.
     q_star = probs.clone()
     infeasible_ids = torch.nonzero(~feasible, as_tuple=False).squeeze(1)
     if infeasible_ids.numel() == 0:

@@ -1,5 +1,3 @@
-"""Compare accuracy and posterior KL for each noise type and rho."""
-
 import argparse
 import json
 import math
