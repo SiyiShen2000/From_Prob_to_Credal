@@ -76,7 +76,7 @@ Both degradation mechanisms share the following label quality levels:
 | medium | 0.3 | 
 | low | 0.5 | 
 
-### 1.5 Credal transformations 与 baselines
+### 1.5 Credal transformations and baselines
 
 Each noisy soft label $\widetilde p_i$ is transformed into a convex credal set $\mathcal M_i$. Eight methods are currently being compared:
 
